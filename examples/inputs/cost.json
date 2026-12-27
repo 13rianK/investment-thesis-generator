@@ -178,6 +178,48 @@
       "pe": 34
     }
   ],
+  "alternatives": {
+    "stronger": {
+      "growth": [
+        0.09,
+        0.09,
+        0.085,
+        0.08,
+        0.08,
+        0.075,
+        0.07,
+        0.06,
+        0.05,
+        0.045
+      ],
+      "operating_margin": {
+        "from": 0.04,
+        "to": 0.056
+      }
+    },
+    "weaker": {
+      "growth": [
+        0.07,
+        0.06,
+        0.055,
+        0.05,
+        0.05,
+        0.05,
+        0.045,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "operating_margin": {
+        "from": 0.038,
+        "to": 0.042
+      }
+    },
+    "closest_peers": [
+      "Walmart",
+      "BJ's Wholesale"
+    ]
+  },
   "chart": {
     "average_50_day": 956.76,
     "average_200_day": 951.06,

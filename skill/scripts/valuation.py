@@ -17,8 +17,11 @@ Steps, in order:
     5. Blend           the methods weighted by confidence; this IS the price target
     6. Scenarios       bull, base and bear prices, and reward-to-risk
     7. Rating          BUY, HOLD or SELL from fixed thresholds
+    8. Stress test     one assumption changed at a time; a BUY or SELL that does
+                       not survive becomes a HOLD
 """
 import argparse
+import copy
 import json
 import statistics
 import sys
@@ -184,8 +187,57 @@ def rate(upside, reward_risk):
     return "SELL" if upside <= SELL_UPSIDE else "HOLD"
 
 
+def alternatives(x):
+    """List (name, changed inputs) pairs, each with one reasonable assumption changed."""
+    alt = x["alternatives"]
+    model = "residual_income" if "residual_income" in x else "dcf"
+    cases = []
+
+    def add(name, change):
+        y = copy.deepcopy(x)
+        change(y)
+        cases.append((name, y))
+
+    add("Discount rate 1 point lower", lambda y: y.update(rate_shift=-0.01))
+    add("Discount rate 1 point higher", lambda y: y.update(rate_shift=0.01))
+    add("Stronger forecast", lambda y: y[model].update(alt["stronger"]))
+    add("Weaker forecast", lambda y: y[model].update(alt["weaker"]))
+    closest = [p for p in x["peers"] if p["name"] in alt["closest_peers"]]
+    if len(closest) != len(alt["closest_peers"]) or not closest:
+        raise InputError("closest_peers must name companies in the peers list")
+    add("Closest peers only", lambda y: y.update(peers=closest))
+    add("All methods weighted equally",
+        lambda y: [b.update(weight=1 / len(y["blend"])) for b in y["blend"]])
+    return cases
+
+
+def stress_test(x, rating, price):
+    """Check that a BUY or SELL still points the same way in every alternative.
+
+    A BUY stands only if every target stays above the price, and a SELL only if
+    every target stays below it. The scenarios are not rerun, so reward-to-risk
+    plays no part here.
+    """
+    rows = []
+    for name, y in alternatives(x):
+        target = calculate(y)["price_target"]
+        rows.append({"name": name, "target": target, "upside": target / price - 1})
+    targets = [r["target"] for r in rows]
+    stands = {"BUY": min(targets) > price, "SELL": max(targets) < price}.get(rating, True)
+    return {"rows": rows, "low": min(targets), "high": max(targets), "stands": stands}
+
+
 def run(x):
-    """Calculate everything for one company."""
+    """Calculate everything for one company, then test how firm the rating is."""
+    out = calculate(x)
+    out["first_rating"] = rate(out["upside"], out["scenarios"]["reward_risk"])
+    out["stress_test"] = stress_test(x, out["first_rating"], x["price"])
+    out["rating"] = out["first_rating"] if out["stress_test"]["stands"] else "HOLD"
+    return out
+
+
+def calculate(x):
+    """Every step except the rating, for one set of inputs."""
     price, shares, rep = x["price"], x["diluted_shares"], x["reported"]
     capital = cost_of_capital(x["wacc"], price, shares)
     net_cash = rep["cash"] - rep["debt"] if "cash" in rep else None
@@ -199,6 +251,7 @@ def run(x):
     else:
         kind, model, rate_used = "dcf", x["dcf"], capital["wacc"]
         value = lambda r, g: dcf(model, r, shares, net_cash, g)
+    rate_used += x.get("rate_shift", 0)  # used only by the stress test
     out["intrinsic_method"] = kind
     out["intrinsic"] = value(rate_used, None)
     rates = [rate_used + d for d in (-0.01, -0.005, 0, 0.005, 0.01)]
@@ -225,7 +278,6 @@ def run(x):
     out["price_target"], out["upside"] = target, target / price - 1
     out["trailing_pe"] = price / eps
     out["scenarios"] = scenario_table(x["scenarios"], price, shares)
-    out["rating"] = rate(out["upside"], out["scenarios"]["reward_risk"])
     return out
 
 
@@ -247,6 +299,13 @@ def markdown(o):
     if o["intrinsic_method"] == "dcf":
         lines += [f"Terminal value is {i['terminal_share']:.0%} of enterprise value, "
                   f"or {i['implied_exit_ev_ebitda']:.1f}x final-year EBITDA."]
+    t = o["stress_test"]
+    lines += ["", "| One assumption changed | Target | Against the price |", "|---|---|---|"]
+    lines += [f"| {r['name']} | ${r['target']:,.2f} | {r['upside']:+.1%} |" for r in t["rows"]]
+    verdict = ("There was no BUY or SELL to test." if o["first_rating"] == "HOLD" else
+               f"The {o['first_rating']} stands." if t["stands"] else
+               f"The {o['first_rating']} does not survive, so the rating is HOLD.")
+    lines += ["", f"Range ${t['low']:,.2f} to ${t['high']:,.2f}. {verdict}"]
     return "\n".join(lines)
 
 

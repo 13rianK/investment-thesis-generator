@@ -143,12 +143,18 @@ python <skill-path>/scripts/valuation.py inputs.json --out results.json
 ```
 
 The script calculates WACC, ROIC/ROE/ROA, the DCF with its sensitivity table, peer
-multiples, the blended price target, the scenarios, reward-to-risk and the rating.
+multiples, the blended price target, the scenarios, reward-to-risk, a stress test and
+the rating.
 See "Input file" in `references/fundamental-analysis.md`.
 
 - **Quote the script's numbers.** Do not round a target up, apply a "haircut", or change
   any result by hand. To disagree with a result, change an input, explain why in the
   report, and run it again.
+- **Show the stress test.** The script changes one assumption at a time and turns a BUY or
+  SELL that does not survive into a HOLD. Put its table in Section 7, and show the range of
+  targets beside the target on the cover and in the summary.
+- **Choose fair alternatives.** `stronger` and `weaker` must be forecasts that an informed
+  person could defend. Do not pick mild ones to protect a rating.
 - **For banks and lenders**, use the `residual_income` model instead of `dcf`.
 - **The rating comes from the script.** If it does not fit the thesis you had in mind,
   the thesis is what needs another look.
@@ -195,6 +201,7 @@ Before delivering, verify:
 - [ ] Capital efficiency table (ROIC, ROE, ROA) appears in Section 7 with components shown
 - [ ] Each capital metric shows vs. WACC indicator (▲ Above / ▼ Below / ≈ Near)
 - [ ] Every calculated number matches the output of `valuation.py`
+- [ ] The stress test table and the range of targets are shown
 - [ ] CEO, CFO, prices and reported figures were checked against a recent source
 - [ ] Every DCF assumption has a stated justification
 - [ ] Comps are genuinely comparable (same business model, not just sector) and include ROIC

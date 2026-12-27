@@ -24,11 +24,18 @@ dollars, per-share figures are in dollars, and rates are decimals (0.03 means 3%
 | `book_value_per_share` | Only for the `pb` method. |
 | `blend` | `method` (`dcf`, `residual_income`, `pe`, `ev_ebitda` or `pb`), `weight` and `confidence`. Weights add up to 1. |
 | `scenarios` | `name`, `probability`, `net_income` and `pe`. Probabilities add up to 1. |
+| `alternatives` | For the stress test: `stronger` and `weaker` (the `dcf` or `residual_income` values that change) and `closest_peers` (names from `peers`). |
 
 A yearly rate can be one number, a list, or `{"from": 0.10, "to": 0.05}` for a straight line.
 
 **Rating rule.** BUY needs 15% upside to the target and a reward-to-risk ratio of 2 : 1.
 SELL applies when the target is 15% or more below the price. Anything else is HOLD.
+
+**Stress test.** The script then recalculates the target six times, with one change each:
+discount rate 1 point lower, 1 point higher, stronger forecast, weaker forecast, closest
+peers only, and all methods weighted equally. A BUY stands only if every target is above
+the price. A SELL stands only if every target is below it. Otherwise the rating is HOLD.
+The scenarios are not rerun, so reward-to-risk plays no part in this test.
 
 ---
 

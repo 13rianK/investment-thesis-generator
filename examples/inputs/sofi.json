@@ -165,6 +165,42 @@
       "pe": 15
     }
   ],
+  "alternatives": {
+    "stronger": {
+      "roe": [
+        0.079,
+        0.105,
+        0.13,
+        0.155,
+        0.18,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "terminal_roe": 0.18
+    },
+    "weaker": {
+      "roe": [
+        0.079,
+        0.09,
+        0.1,
+        0.11,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "terminal_roe": 0.12
+    },
+    "closest_peers": [
+      "Nu Holdings",
+      "Robinhood"
+    ]
+  },
   "chart": {
     "average_50_day": 23.15,
     "average_200_day": 23.52,

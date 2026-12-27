@@ -60,6 +60,34 @@ class Valuation(unittest.TestCase):
             with self.assertRaises(v.InputError):
                 v.run(x)
 
+    def test_a_rating_that_does_not_survive_becomes_hold(self):
+        r = v.run(example("sofi"))
+        self.assertEqual((r["first_rating"], r["stress_test"]["stands"], r["rating"]), ("SELL", False, "HOLD"))
+        self.assertGreater(r["stress_test"]["high"], r["price"])
+
+    def test_a_rating_that_survives_is_kept(self):
+        r = v.run(example("cost"))
+        self.assertLess(r["stress_test"]["high"], r["price"])
+        self.assertEqual(r["rating"], "SELL")
+
+    def test_buy_needs_every_target_above_the_price(self):
+        x = example("msft")
+        targets = [q["target"] for q in v.run(x)["stress_test"]["rows"]]
+        self.assertTrue(v.stress_test(x, "BUY", min(targets) - 1)["stands"])
+        self.assertFalse(v.stress_test(x, "BUY", min(targets) + 1)["stands"])
+
+    def test_stress_test_leaves_the_inputs_alone(self):
+        x = example("nvda")
+        before = copy.deepcopy(x)
+        v.run(x)
+        self.assertEqual(x, before)
+
+    def test_discount_rate_change_matches_the_sensitivity_table(self):
+        x = example("nvda")
+        x["blend"] = [{"method": "dcf", "weight": 1, "confidence": "High"}]
+        r = v.run(x)
+        self.assertAlmostEqual(r["stress_test"]["rows"][0]["target"], r["sensitivity"]["prices"][0][2])
+
     def test_examples_are_consistent(self):
         for ticker in ("nvda", "msft", "cost", "sofi"):
             with self.subTest(ticker):
@@ -67,7 +95,7 @@ class Valuation(unittest.TestCase):
                 self.assertAlmostEqual(r["price_target"], sum(b["value"] * b["weight"] for b in r["blend"]))
                 # The middle of the sensitivity table is the base case.
                 self.assertAlmostEqual(r["sensitivity"]["prices"][2][2], r["intrinsic"]["per_share"])
-                self.assertEqual(r["rating"], v.rate(r["price_target"] / x["price"] - 1, r["scenarios"]["reward_risk"]))
+                self.assertEqual(r["first_rating"], v.rate(r["price_target"] / x["price"] - 1, r["scenarios"]["reward_risk"]))
 
 
 if __name__ == "__main__":

@@ -3,9 +3,9 @@ module.exports = (r, x, f) => {
   const y = r.intrinsic.years, m = x.residual_income;
   return {
     summary: [
-      `SoFi is an online bank that also sells investing, credit cards and banking software. **We rate it ${r.rating} with a target of ${f.usd(r.price_target)}, ${f.pct(Math.abs(r.upside), 0)} below the ${f.usd(r.price)} price.**`,
-      `**Growth is real, but the price already counts on it.** SoFi trades at ${f.x(r.trailing_pe)} the $0.60 a share it expects to earn in 2026 [1]. It earned ${f.pct(r.returns.roe)} on its equity last year, below its ${f.pct(r.wacc.cost_of_equity)} cost of equity. Our model assumes that return almost triples by 2032, and still gives ${f.usd(r.intrinsic.per_share)}.`,
-      "What would change our mind: a return on equity above 15% within three years. The main risks to our view are faster growth in fee income and continued investor enthusiasm for the shares.",
+      `SoFi is an online bank that also sells investing, credit cards and banking software. **We rate it ${r.rating} with a target of ${f.usd(r.price_target)}, ${f.pct(Math.abs(r.upside), 0)} below the ${f.usd(r.price)} price.** A target that low would normally mean SELL. But reasonable changes to our assumptions give targets from ${f.usd(r.stress_test.low)} to ${f.usd(r.stress_test.high)}, so we do not have the confidence for one.`,
+      `**Growth is real, but the price already counts on much of it.** SoFi trades at ${f.x(r.trailing_pe)} the $0.60 a share it expects to earn in 2026 [1]. It earned ${f.pct(r.returns.roe)} on its equity last year, below its ${f.pct(r.wacc.cost_of_equity)} cost of equity. Our model assumes that return almost triples by 2032, and still gives ${f.usd(r.intrinsic.per_share)}.`,
+      "The answer depends mostly on two judgments: how profitable SoFi becomes, and whether it should be compared with fast growers such as Nu and Robinhood or with a wider group. A return on equity above 15% within three years would support a higher target.",
     ],
     marketTable: [["Measure", "Figure", "Source"], [
       ["Adjusted net revenue, 2025", "$3.59B, up 38%", "[1]"], ["Members", "13.7 million, up 35%", "[1]"], ["Deposits", "$37.5B, up from $26.0B", "[1]"],
@@ -43,10 +43,10 @@ module.exports = (r, x, f) => {
     blend: "The residual income model has the most weight because it fits a bank. The peers differ widely from each other, so the other two methods get less.",
     scenarios: ["Growth beats the plan and enthusiasm holds", "SoFi meets its 2026 guidance", "Credit losses rise and growth slows"],
     risks: [
-      ["Fee income grows faster (risk to our SELL)", "High", "30%", "Our model already lets returns almost triple"], ["Investors keep paying a high P/E (risk to our SELL)", "High", "35%", "The bull case covers this"],
+      ["Fee income grows faster than we expect (upside)", "High", "30%", "Our model already lets returns almost triple"], ["Investors keep paying a high P/E (upside)", "High", "35%", "The bull case covers this"],
       ["Credit losses rise", "High", "25%", "Capital ratio of 22.8%, against a 7.0% minimum [1]"], ["More share sales", "Medium", "25%", "Capital is now well above requirements"]],
-    breaker: "Our view is wrong if return on equity passes 12% by 2027 without a rise in credit losses.",
-    exits: [`Interest starts below ${f.usd(r.price_target / 1.15)}, where the target offers 15% upside.`, "Raise the target if quarterly net income runs well ahead of the $825M plan.", "Lower it if the personal loan charge-off rate passes 3.5%.", "We do not suggest betting against the stock. Its price swings are large in both directions."],
+    breaker: "The case for holding becomes a case for buying if return on equity passes 12% by 2027 without a rise in credit losses.",
+    exits: [`Buying becomes attractive below ${f.usd(r.price_target / 1.15)}, where the target offers 15% upside.`, "Raise the target if quarterly net income runs well ahead of the $825M plan.", "Lower it if the personal loan charge-off rate passes 3.5%.", "We do not suggest betting against the stock. Its price swings are large in both directions."],
     sources: [
       ["SoFi Technologies, fourth quarter 2025 results, January 30, 2026", "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000008/a2025q4earningsrelease.htm"],
       ["SoFi Technologies, 2025 proxy statement", "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000060/sofi-20250415.htm"],

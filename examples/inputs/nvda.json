@@ -186,6 +186,48 @@
       "pe": 18
     }
   ],
+  "alternatives": {
+    "stronger": {
+      "growth": [
+        0.6,
+        0.3,
+        0.2,
+        0.14,
+        0.11,
+        0.09,
+        0.07,
+        0.06,
+        0.05,
+        0.04
+      ],
+      "operating_margin": {
+        "from": 0.65,
+        "to": 0.6
+      }
+    },
+    "weaker": {
+      "growth": [
+        0.5,
+        0.1,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.04,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "operating_margin": {
+        "from": 0.62,
+        "to": 0.42
+      }
+    },
+    "closest_peers": [
+      "AMD",
+      "Broadcom"
+    ]
+  },
   "chart": {
     "average_50_day": 186.01,
     "average_200_day": 176.14,

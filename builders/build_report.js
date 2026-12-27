@@ -83,7 +83,7 @@ function cover(r) {
     centered("NASDAQ: " + r.ticker, { size: 28, color: "2E5090" }),
     ...table(null, [
       ["Recommendation", r.rating], ["Price", f.usd(r.price)], ["Price target", f.usd(r.price_target)],
-      ["Change to target", f.chg(r.upside)], ["Reward-to-risk", f.ratio(r.scenarios.reward_risk)], ["Horizon", "12 months"],
+      ["Change to target", f.chg(r.upside)], ["Range of targets", `${f.usd(r.stress_test.low)} to ${f.usd(r.stress_test.high)}`], ["Reward-to-risk", f.ratio(r.scenarios.reward_risk)], ["Horizon", "12 months"],
     ], [1, 1]),
     centered("Priced at the close on March 6, 2026", { size: 20, color: "888888" }, 200),
     centered("Example output, corrected December 2026. It uses only information available in March 2026. Forecasts are assumptions. Not financial advice.", { size: 17, color: "888888" }),
@@ -156,7 +156,13 @@ function valuation(r, x, c) {
     ["Price", ...sc.rows.map((q) => f.usd(q.price))], ["Return", ...sc.rows.map((q) => f.chg(q.return))],
     ["What happens", ...c.scenarios]], [1.5, 2, 2, 2]));
   out.push(p(`The probability-weighted price is ${f.usd(sc.expected_price)} (${f.chg(sc.expected_return)}). Weighted gains are ${f.pct(sc.weighted_gain)} and weighted losses are ${f.pct(sc.weighted_loss)}, a reward-to-risk ratio of ${f.ratio(sc.reward_risk)}. The scenarios show the range of outcomes and do not set the target.`));
-  out.push(p(`**Rating rule.** BUY needs at least 15% upside to the target and a ratio of 2 : 1. SELL applies when the target is at least 15% below the price. Anything else is HOLD. ${r.company} is a **${r.rating}**.`));
+
+  const t = r.stress_test, first = r.first_rating;
+  out.push(h2("How firm is the rating?"));
+  out.push(p(`**Rating rule.** BUY needs at least 15% upside to the target and a reward-to-risk ratio of 2 : 1. SELL applies when the target is at least 15% below the price. Anything else is HOLD. On that rule alone, ${r.company} is a ${first}.`));
+  out.push(p("**Stress test.** We then change one assumption at a time. A BUY must keep every target above the price, and a SELL must keep every target below it. If not, the rating becomes HOLD."));
+  out.push(...table(["One change", "Target", "Against the price"], t.rows.map((q) => [q.name, f.usd(q.target), f.chg(q.upside)]), [3, 1.3, 1.3]));
+  out.push(p(`Targets range from ${f.usd(t.low)} to ${f.usd(t.high)}. ` + (first === "HOLD" ? "There was no BUY or SELL to test." : t.stands ? `The ${first} stands.` : `The ${first} does not survive.`) + ` The final rating is **${r.rating}**.`));
   return out;
 }
 

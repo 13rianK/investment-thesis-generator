@@ -78,12 +78,18 @@ investment-thesis-generator/
 All four are priced at the close on March 6, 2026. Reported figures come from company
 filings, press releases and Yahoo Finance.
 
-| Company | Rating | Price | Target | Reward-to-risk | Main model |
-|---|---|---|---|---|---|
-| NVIDIA | HOLD | $177.82 | $163.58 | 1.4 : 1 | DCF |
-| Microsoft | HOLD | $408.96 | $414.73 | 3.0 : 1 | DCF |
-| Costco | SELL | $998.10 | $564.19 | 0.4 : 1 | DCF |
-| SoFi | SELL | $18.90 | $13.84 | 0.6 : 1 | Bank (residual income) |
+| Company | Rating | Price | Target | Range of targets | Reward-to-risk | Main model |
+|---|---|---|---|---|---|---|
+| NVIDIA | HOLD | $177.82 | $163.58 | $144.28 to $210.35 | 1.4 : 1 | DCF |
+| Microsoft | HOLD | $408.96 | $414.73 | $369.30 to $469.68 | 3.0 : 1 | DCF |
+| Costco | SELL | $998.10 | $564.19 | $487.15 to $683.56 | 0.4 : 1 | DCF |
+| SoFi | HOLD | $18.90 | $13.84 | $11.45 to $22.88 | 0.6 : 1 | Bank (residual income) |
+
+**How ratings work.** BUY needs a target at least 15% above the price and a reward-to-risk
+ratio of 2 : 1. SELL needs a target at least 15% below the price. The script then changes one
+assumption at a time. A BUY or SELL that does not point the same way every time becomes a
+HOLD. That is why SoFi is a HOLD: its target is 27% below the price, but one reasonable
+change puts it above.
 
 **These examples were corrected in December 2026.** The first versions had wrong company
 facts and valuation math that did not follow from its own inputs, and this table listed

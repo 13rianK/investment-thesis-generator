@@ -211,6 +211,45 @@
       "pe": 20
     }
   ],
+  "alternatives": {
+    "stronger": {
+      "growth": [
+        0.17,
+        0.17,
+        0.16,
+        0.14,
+        0.12,
+        0.1,
+        0.08,
+        0.07,
+        0.06,
+        0.05
+      ],
+      "operating_margin": 0.47
+    },
+    "weaker": {
+      "growth": [
+        0.14,
+        0.12,
+        0.11,
+        0.09,
+        0.08,
+        0.07,
+        0.06,
+        0.05,
+        0.045,
+        0.04
+      ],
+      "operating_margin": {
+        "from": 0.45,
+        "to": 0.39
+      }
+    },
+    "closest_peers": [
+      "Alphabet",
+      "Amazon"
+    ]
+  },
   "chart": {
     "average_50_day": 437.75,
     "average_200_day": 484.56,
