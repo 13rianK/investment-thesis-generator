@@ -1,0 +1,261 @@
+{
+  "company": "Microsoft Corporation",
+  "ticker": "MSFT",
+  "as_of": "2026-03-06",
+  "price": 408.96,
+  "diluted_shares": 7.463,
+  "earnings_per_share": 14.96,
+  "wacc": {
+    "risk_free": 0.0415,
+    "equity_risk_premium": 0.0437,
+    "beta_raw": 0.98,
+    "debt": 40.262,
+    "pretax_debt_cost": 0.04,
+    "tax_rate": 0.19
+  },
+  "reported": {
+    "period": "12 months ended December 31, 2025",
+    "revenue": 305.453,
+    "operating_income": 142.559,
+    "net_income": 119.262,
+    "tax_rate": 0.19,
+    "ebitda": 176.954,
+    "equity": 390.875,
+    "equity_prior": 302.695,
+    "assets": 665.302,
+    "assets_prior": 533.898,
+    "debt": 40.262,
+    "debt_prior": 44.97,
+    "cash": 89.462,
+    "cash_prior": 71.555
+  },
+  "dcf": {
+    "labels": [
+      "Next 12 months",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7",
+      "Year 8",
+      "Year 9",
+      "Year 10"
+    ],
+    "base_revenue": 305.453,
+    "growth": [
+      0.155,
+      0.15,
+      0.14,
+      0.12,
+      0.1,
+      0.09,
+      0.07,
+      0.06,
+      0.05,
+      0.045
+    ],
+    "operating_margin": {
+      "from": 0.46,
+      "to": 0.43
+    },
+    "tax_rate": 0.19,
+    "depreciation_pct": [
+      0.13,
+      0.15,
+      0.165,
+      0.17,
+      0.17,
+      0.16,
+      0.155,
+      0.145,
+      0.135,
+      0.125
+    ],
+    "capex_pct": [
+      0.38,
+      0.36,
+      0.32,
+      0.28,
+      0.25,
+      0.22,
+      0.19,
+      0.17,
+      0.15,
+      0.14
+    ],
+    "working_capital_pct": 0,
+    "terminal_growth": 0.03
+  },
+  "peers": [
+    {
+      "name": "Alphabet",
+      "ticker": "GOOGL",
+      "why": "Cloud and AI platforms",
+      "fiscal_year_end": "2025-12",
+      "price": 298.52,
+      "market_cap": 3608.5,
+      "net_income": 132.17,
+      "equity": 415.265,
+      "equity_prior": 325.084,
+      "revenue": 402.836,
+      "revenue_prior": 350.018,
+      "operating_income": 129.039,
+      "ebitda": 156.46,
+      "debt": 59.291,
+      "cash": 126.843
+    },
+    {
+      "name": "Amazon",
+      "ticker": "AMZN",
+      "why": "Largest cloud rival",
+      "fiscal_year_end": "2025-12",
+      "price": 213.21,
+      "market_cap": 2288.0,
+      "net_income": 77.67,
+      "equity": 411.065,
+      "equity_prior": 285.97,
+      "revenue": 716.924,
+      "revenue_prior": 637.959,
+      "operating_income": 79.975,
+      "ebitda": 150.021,
+      "debt": 152.987,
+      "cash": 123.029
+    },
+    {
+      "name": "Oracle",
+      "ticker": "ORCL",
+      "why": "Databases and cloud",
+      "fiscal_year_end": "2025-05",
+      "price": 152.96,
+      "market_cap": 429.4,
+      "net_income": 12.443,
+      "equity": 20.451,
+      "equity_prior": 8.704,
+      "revenue": 57.399,
+      "revenue_prior": 52.961,
+      "operating_income": 18.052,
+      "ebitda": 24.711,
+      "debt": 104.104,
+      "cash": 11.203
+    },
+    {
+      "name": "Salesforce",
+      "ticker": "CRM",
+      "why": "Business software",
+      "fiscal_year_end": "2026-01",
+      "price": 202.11,
+      "market_cap": 187.8,
+      "net_income": 7.457,
+      "equity": 59.142,
+      "equity_prior": 61.173,
+      "revenue": 41.525,
+      "revenue_prior": 37.895,
+      "operating_income": 8.917,
+      "ebitda": 12.117,
+      "debt": 17.176,
+      "cash": 9.565
+    },
+    {
+      "name": "Adobe",
+      "ticker": "ADBE",
+      "why": "Subscription software",
+      "fiscal_year_end": "2025-11",
+      "price": 283.62,
+      "market_cap": 117.1,
+      "net_income": 7.13,
+      "equity": 11.623,
+      "equity_prior": 14.105,
+      "revenue": 23.769,
+      "revenue_prior": 21.505,
+      "operating_income": 8.706,
+      "ebitda": 9.788,
+      "debt": 6.648,
+      "cash": 6.595
+    }
+  ],
+  "blend": [
+    {
+      "method": "dcf",
+      "weight": 0.5,
+      "confidence": "Medium"
+    },
+    {
+      "method": "pe",
+      "weight": 0.25,
+      "confidence": "Medium"
+    },
+    {
+      "method": "ev_ebitda",
+      "weight": 0.25,
+      "confidence": "Medium"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Bull",
+      "probability": 0.25,
+      "net_income": 138,
+      "pe": 32
+    },
+    {
+      "name": "Base",
+      "probability": 0.5,
+      "net_income": 128,
+      "pe": 28
+    },
+    {
+      "name": "Bear",
+      "probability": 0.25,
+      "net_income": 112,
+      "pe": 20
+    }
+  ],
+  "alternatives": {
+    "stronger": {
+      "growth": [
+        0.17,
+        0.17,
+        0.16,
+        0.14,
+        0.12,
+        0.1,
+        0.08,
+        0.07,
+        0.06,
+        0.05
+      ],
+      "operating_margin": 0.47
+    },
+    "weaker": {
+      "growth": [
+        0.14,
+        0.12,
+        0.11,
+        0.09,
+        0.08,
+        0.07,
+        0.06,
+        0.05,
+        0.045,
+        0.04
+      ],
+      "operating_margin": {
+        "from": 0.45,
+        "to": 0.39
+      }
+    },
+    "closest_peers": [
+      "Alphabet",
+      "Amazon"
+    ]
+  },
+  "chart": {
+    "average_50_day": 437.75,
+    "average_200_day": 484.56,
+    "rsi_14": 47.3,
+    "low_52_week": 354.56,
+    "high_52_week": 542.07
+  },
+  "notes": "Billions of dollars except per-share figures. Peer figures are the last full fiscal year reported before the as_of date, from Yahoo Finance."
+}

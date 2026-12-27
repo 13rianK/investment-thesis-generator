@@ -1,0 +1,231 @@
+{
+  "company": "Costco Wholesale Corporation",
+  "ticker": "COST",
+  "as_of": "2026-03-06",
+  "price": 998.1,
+  "diluted_shares": 0.44442,
+  "earnings_per_share": 19.23,
+  "wacc": {
+    "risk_free": 0.0415,
+    "equity_risk_premium": 0.0437,
+    "beta_raw": 0.53,
+    "debt": 5.688,
+    "pretax_debt_cost": 0.02,
+    "tax_rate": 0.25
+  },
+  "reported": {
+    "period": "12 months ended February 15, 2026",
+    "revenue": 286.265,
+    "operating_income": 10.94,
+    "net_income": 8.549,
+    "tax_rate": 0.25,
+    "ebitda": 13.46,
+    "equity": 32.087,
+    "equity_prior": 25.577,
+    "assets": 83.639,
+    "assets_prior": 73.224,
+    "debt": 5.688,
+    "debt_prior": 5.755,
+    "cash": 18.24,
+    "cash_prior": 13.158
+  },
+  "dcf": {
+    "labels": [
+      "Next 12 months",
+      "Year 2",
+      "Year 3",
+      "Year 4",
+      "Year 5",
+      "Year 6",
+      "Year 7",
+      "Year 8",
+      "Year 9",
+      "Year 10"
+    ],
+    "base_revenue": 286.265,
+    "growth": [
+      0.08,
+      0.075,
+      0.07,
+      0.07,
+      0.065,
+      0.06,
+      0.055,
+      0.05,
+      0.045,
+      0.04
+    ],
+    "operating_margin": {
+      "from": 0.039,
+      "to": 0.048
+    },
+    "tax_rate": 0.25,
+    "depreciation_pct": {
+      "from": 0.009,
+      "to": 0.01
+    },
+    "capex_pct": {
+      "from": 0.0225,
+      "to": 0.019
+    },
+    "working_capital_pct": -0.03,
+    "terminal_growth": 0.03
+  },
+  "peers": [
+    {
+      "name": "Walmart",
+      "ticker": "WMT",
+      "why": "Owns Sam's Club",
+      "fiscal_year_end": "2026-01",
+      "price": 123.8,
+      "market_cap": 986.6,
+      "net_income": 21.893,
+      "equity": 99.617,
+      "equity_prior": 91.013,
+      "revenue": 713.163,
+      "revenue_prior": 680.985,
+      "operating_income": 29.825,
+      "ebitda": 46.471,
+      "debt": 67.095,
+      "cash": 10.727
+    },
+    {
+      "name": "BJ's Wholesale",
+      "ticker": "BJ",
+      "why": "Warehouse club",
+      "fiscal_year_end": "2026-01",
+      "price": 96.8,
+      "market_cap": 12.5,
+      "net_income": 0.578,
+      "equity": 2.198,
+      "equity_prior": 1.847,
+      "revenue": 21.458,
+      "revenue_prior": 20.501,
+      "operating_income": 0.846,
+      "ebitda": 1.134,
+      "debt": 2.726,
+      "cash": 0.046
+    },
+    {
+      "name": "Target",
+      "ticker": "TGT",
+      "why": "General merchandise",
+      "fiscal_year_end": "2026-01",
+      "price": 120.79,
+      "market_cap": 54.7,
+      "net_income": 3.705,
+      "equity": 16.165,
+      "equity_prior": 14.666,
+      "revenue": 104.78,
+      "revenue_prior": 106.566,
+      "operating_income": 5.117,
+      "ebitda": 8.346,
+      "debt": 20.29,
+      "cash": 5.488
+    },
+    {
+      "name": "Kroger",
+      "ticker": "KR",
+      "why": "Grocery",
+      "fiscal_year_end": "2026-01",
+      "price": 74.11,
+      "market_cap": 45.6,
+      "net_income": 1.009,
+      "equity": 5.927,
+      "equity_prior": 8.285,
+      "revenue": 147.642,
+      "revenue_prior": 147.123,
+      "operating_income": 1.89,
+      "ebitda": 5.8,
+      "debt": 24.692,
+      "cash": 4.578
+    }
+  ],
+  "blend": [
+    {
+      "method": "dcf",
+      "weight": 0.6,
+      "confidence": "Medium"
+    },
+    {
+      "method": "ev_ebitda",
+      "weight": 0.2,
+      "confidence": "Low"
+    },
+    {
+      "method": "pe",
+      "weight": 0.2,
+      "confidence": "Low"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Bull",
+      "probability": 0.25,
+      "net_income": 9.8,
+      "pe": 52
+    },
+    {
+      "name": "Base",
+      "probability": 0.5,
+      "net_income": 9.3,
+      "pe": 46
+    },
+    {
+      "name": "Bear",
+      "probability": 0.25,
+      "net_income": 8.5,
+      "pe": 34
+    }
+  ],
+  "alternatives": {
+    "stronger": {
+      "growth": [
+        0.09,
+        0.09,
+        0.085,
+        0.08,
+        0.08,
+        0.075,
+        0.07,
+        0.06,
+        0.05,
+        0.045
+      ],
+      "operating_margin": {
+        "from": 0.04,
+        "to": 0.056
+      }
+    },
+    "weaker": {
+      "growth": [
+        0.07,
+        0.06,
+        0.055,
+        0.05,
+        0.05,
+        0.05,
+        0.045,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "operating_margin": {
+        "from": 0.038,
+        "to": 0.042
+      }
+    },
+    "closest_peers": [
+      "Walmart",
+      "BJ's Wholesale"
+    ]
+  },
+  "chart": {
+    "average_50_day": 956.76,
+    "average_200_day": 951.06,
+    "rsi_14": 54.6,
+    "low_52_week": 850.0,
+    "high_52_week": 1056.85
+  },
+  "notes": "Billions of dollars except per-share figures. Peer figures are the last full fiscal year reported before the as_of date, from Yahoo Finance."
+}

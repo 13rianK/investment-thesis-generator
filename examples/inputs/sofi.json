@@ -1,0 +1,212 @@
+{
+  "company": "SoFi Technologies, Inc.",
+  "ticker": "SOFI",
+  "as_of": "2026-03-06",
+  "price": 18.9,
+  "diluted_shares": 1.326,
+  "earnings_per_share": 0.6,
+  "book_value_per_share": 8.26,
+  "wacc": {
+    "risk_free": 0.0415,
+    "equity_risk_premium": 0.0437,
+    "beta_raw": 2.25,
+    "debt": 1.8,
+    "pretax_debt_cost": 0.05,
+    "tax_rate": 0.21
+  },
+  "reported": {
+    "period": "Fiscal year ended December 31, 2025",
+    "revenue": 3.613,
+    "net_income": 0.481,
+    "equity": 10.489,
+    "equity_prior": 6.525,
+    "assets": 50.66,
+    "assets_prior": 36.251
+  },
+  "residual_income": {
+    "labels": [
+      "2026",
+      "2027",
+      "2028",
+      "2029",
+      "2030",
+      "2031",
+      "2032",
+      "2033",
+      "2034",
+      "2035"
+    ],
+    "book_equity": 10.489,
+    "roe": [
+      0.079,
+      0.1,
+      0.117,
+      0.13,
+      0.145,
+      0.155,
+      0.16,
+      0.16,
+      0.16,
+      0.16
+    ],
+    "terminal_roe": 0.15,
+    "terminal_growth": 0.03,
+    "payout": 0
+  },
+  "peers": [
+    {
+      "name": "Nu Holdings",
+      "ticker": "NU",
+      "why": "Digital bank",
+      "fiscal_year_end": "2025-12",
+      "price": 14.58,
+      "market_cap": 70.8,
+      "net_income": 2.869,
+      "equity": 11.291,
+      "equity_prior": 7.646
+    },
+    {
+      "name": "Robinhood",
+      "ticker": "HOOD",
+      "why": "Digital brokerage and banking",
+      "fiscal_year_end": "2025-12",
+      "price": 77.09,
+      "market_cap": 69.5,
+      "net_income": 1.883,
+      "equity": 9.14,
+      "equity_prior": 7.972,
+      "revenue": 4.473,
+      "revenue_prior": 2.951,
+      "operating_income": 2.094,
+      "ebitda": 2.18,
+      "debt": 11.626,
+      "cash": 10.451
+    },
+    {
+      "name": "Ally Financial",
+      "ticker": "ALLY",
+      "why": "Online bank and lender",
+      "fiscal_year_end": "2025-12",
+      "price": 38.07,
+      "market_cap": 11.7,
+      "net_income": 0.742,
+      "equity": 15.498,
+      "equity_prior": 13.903
+    },
+    {
+      "name": "PayPal",
+      "ticker": "PYPL",
+      "why": "Digital payments",
+      "fiscal_year_end": "2025-12",
+      "price": 46.97,
+      "market_cap": 43.2,
+      "net_income": 5.233,
+      "equity": 20.256,
+      "equity_prior": 20.417,
+      "revenue": 33.172,
+      "revenue_prior": 31.797,
+      "operating_income": 6.396,
+      "ebitda": 7.865,
+      "debt": 9.987,
+      "cash": 10.422
+    },
+    {
+      "name": "Block",
+      "ticker": "XYZ",
+      "why": "Cash App and lending",
+      "fiscal_year_end": "2025-12",
+      "price": 66.33,
+      "market_cap": 39.9,
+      "net_income": 1.306,
+      "equity": 22.204,
+      "equity_prior": 21.268,
+      "revenue": 24.194,
+      "revenue_prior": 24.121,
+      "operating_income": 3.046,
+      "ebitda": 4.808,
+      "debt": 8.966,
+      "cash": 11.964
+    }
+  ],
+  "blend": [
+    {
+      "method": "residual_income",
+      "weight": 0.5,
+      "confidence": "Medium"
+    },
+    {
+      "method": "pe",
+      "weight": 0.3,
+      "confidence": "Low"
+    },
+    {
+      "method": "pb",
+      "weight": 0.2,
+      "confidence": "Low"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Bull",
+      "probability": 0.25,
+      "net_income": 1.0,
+      "pe": 38
+    },
+    {
+      "name": "Base",
+      "probability": 0.5,
+      "net_income": 0.825,
+      "pe": 28
+    },
+    {
+      "name": "Bear",
+      "probability": 0.25,
+      "net_income": 0.5,
+      "pe": 15
+    }
+  ],
+  "alternatives": {
+    "stronger": {
+      "roe": [
+        0.079,
+        0.105,
+        0.13,
+        0.155,
+        0.18,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "terminal_roe": 0.18
+    },
+    "weaker": {
+      "roe": [
+        0.079,
+        0.09,
+        0.1,
+        0.11,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "terminal_roe": 0.12
+    },
+    "closest_peers": [
+      "Nu Holdings",
+      "Robinhood"
+    ]
+  },
+  "chart": {
+    "average_50_day": 23.15,
+    "average_200_day": 23.52,
+    "rsi_14": 39.2,
+    "low_52_week": 9.5,
+    "high_52_week": 32.21
+  },
+  "notes": "Billions of dollars except per-share figures. Peer figures are the last full fiscal year reported before the as_of date, from Yahoo Finance."
+}

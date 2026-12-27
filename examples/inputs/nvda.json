@@ -1,0 +1,239 @@
+{
+  "company": "NVIDIA Corporation",
+  "ticker": "NVDA",
+  "as_of": "2026-03-06",
+  "price": 177.82,
+  "diluted_shares": 24.432,
+  "earnings_per_share": 4.9,
+  "wacc": {
+    "risk_free": 0.0415,
+    "equity_risk_premium": 0.0437,
+    "beta_raw": 2.24,
+    "debt": 11.04,
+    "pretax_debt_cost": 0.035,
+    "tax_rate": 0.18
+  },
+  "reported": {
+    "period": "Fiscal year ended January 25, 2026",
+    "revenue": 215.938,
+    "operating_income": 130.387,
+    "net_income": 120.067,
+    "tax_rate": 0.1512,
+    "ebitda": 144.552,
+    "equity": 157.293,
+    "equity_prior": 79.327,
+    "assets": 206.803,
+    "assets_prior": 111.601,
+    "debt": 11.04,
+    "debt_prior": 9.982,
+    "cash": 62.556,
+    "cash_prior": 43.21
+  },
+  "dcf": {
+    "labels": [
+      "FY2027",
+      "FY2028",
+      "FY2029",
+      "FY2030",
+      "FY2031",
+      "FY2032",
+      "FY2033",
+      "FY2034",
+      "FY2035",
+      "FY2036"
+    ],
+    "base_revenue": 215.938,
+    "growth": [
+      0.56,
+      0.22,
+      0.14,
+      0.1,
+      0.08,
+      0.07,
+      0.06,
+      0.05,
+      0.045,
+      0.04
+    ],
+    "operating_margin": [
+      0.64,
+      0.63,
+      0.61,
+      0.59,
+      0.57,
+      0.55,
+      0.54,
+      0.53,
+      0.52,
+      0.5
+    ],
+    "tax_rate": 0.18,
+    "depreciation_pct": {
+      "from": 0.015,
+      "to": 0.025
+    },
+    "capex_pct": {
+      "from": 0.03,
+      "to": 0.03
+    },
+    "working_capital_pct": 0.15,
+    "terminal_growth": 0.03
+  },
+  "peers": [
+    {
+      "name": "AMD",
+      "ticker": "AMD",
+      "why": "Sells competing GPUs",
+      "fiscal_year_end": "2025-12",
+      "price": 192.43,
+      "market_cap": 313.7,
+      "net_income": 4.335,
+      "equity": 62.999,
+      "equity_prior": 57.568,
+      "revenue": 34.639,
+      "revenue_prior": 25.785,
+      "operating_income": 3.694,
+      "ebitda": 6.909,
+      "debt": 3.847,
+      "cash": 10.552
+    },
+    {
+      "name": "Broadcom",
+      "ticker": "AVGO",
+      "why": "Custom AI chips and networking",
+      "fiscal_year_end": "2025-10",
+      "price": 330.48,
+      "market_cap": 1566.8,
+      "net_income": 23.126,
+      "equity": 81.292,
+      "equity_prior": 67.678,
+      "revenue": 63.887,
+      "revenue_prior": 51.574,
+      "operating_income": 26.075,
+      "ebitda": 35.322,
+      "debt": 65.136,
+      "cash": 16.178
+    },
+    {
+      "name": "Arista Networks",
+      "ticker": "ANET",
+      "why": "Data center networking",
+      "fiscal_year_end": "2025-12",
+      "price": 132.89,
+      "market_cap": 167.0,
+      "net_income": 3.511,
+      "equity": 12.37,
+      "equity_prior": 9.995,
+      "revenue": 9.006,
+      "revenue_prior": 7.003,
+      "operating_income": 3.856,
+      "ebitda": 3.929,
+      "debt": 0,
+      "cash": 10.743
+    },
+    {
+      "name": "Marvell",
+      "ticker": "MRVL",
+      "why": "Custom AI chips",
+      "fiscal_year_end": "2026-01",
+      "price": 89.57,
+      "market_cap": 75.9,
+      "net_income": 2.67,
+      "equity": 14.308,
+      "equity_prior": 13.427,
+      "revenue": 8.195,
+      "revenue_prior": 5.767,
+      "operating_income": 1.338,
+      "ebitda": 4.555,
+      "debt": 4.79,
+      "cash": 2.639
+    }
+  ],
+  "blend": [
+    {
+      "method": "dcf",
+      "weight": 0.6,
+      "confidence": "Medium"
+    },
+    {
+      "method": "ev_ebitda",
+      "weight": 0.25,
+      "confidence": "Medium"
+    },
+    {
+      "method": "pe",
+      "weight": 0.15,
+      "confidence": "Low"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Bull",
+      "probability": 0.25,
+      "net_income": 205,
+      "pe": 30
+    },
+    {
+      "name": "Base",
+      "probability": 0.5,
+      "net_income": 177,
+      "pe": 28
+    },
+    {
+      "name": "Bear",
+      "probability": 0.25,
+      "net_income": 125,
+      "pe": 18
+    }
+  ],
+  "alternatives": {
+    "stronger": {
+      "growth": [
+        0.6,
+        0.3,
+        0.2,
+        0.14,
+        0.11,
+        0.09,
+        0.07,
+        0.06,
+        0.05,
+        0.04
+      ],
+      "operating_margin": {
+        "from": 0.65,
+        "to": 0.6
+      }
+    },
+    "weaker": {
+      "growth": [
+        0.5,
+        0.1,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.04,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "operating_margin": {
+        "from": 0.62,
+        "to": 0.42
+      }
+    },
+    "closest_peers": [
+      "AMD",
+      "Broadcom"
+    ]
+  },
+  "chart": {
+    "average_50_day": 186.01,
+    "average_200_day": 176.14,
+    "rsi_14": 42.4,
+    "low_52_week": 94.31,
+    "high_52_week": 207.04
+  },
+  "notes": "Billions of dollars except per-share figures. Peer figures are the last full fiscal year reported before the as_of date, from Yahoo Finance."
+}
