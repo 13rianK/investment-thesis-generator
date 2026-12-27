@@ -7,6 +7,31 @@ should be able to challenge any input and understand your reasoning.
 
 ---
 
+## Input file for `scripts/valuation.py`
+
+The script does all the arithmetic described in this guide. Money is in billions of
+dollars, per-share figures are in dollars, and rates are decimals (0.03 means 3%).
+
+| Key | What it holds |
+|---|---|
+| `company`, `ticker`, `as_of`, `price`, `diluted_shares` | The basics. Use the latest quarter's diluted share count. |
+| `earnings_per_share` | EPS for the P/E method. Remove one-time gains. Use the same basis (trailing or forward) as the peers. |
+| `wacc` | `risk_free`, `equity_risk_premium`, `beta_raw`, `debt`, `pretax_debt_cost`, `tax_rate`. Beta is adjusted toward 1 unless `adjust_beta` is false. |
+| `reported` | `net_income`, `operating_income`, `ebitda`, `tax_rate`, and `equity`, `assets`, `debt`, `cash` with a `_prior` value from a year earlier. |
+| `dcf` | `labels`, `base_revenue`, `growth` (one per year), `operating_margin`, `tax_rate`, `depreciation_pct`, `capex_pct`, `working_capital_pct` (of added revenue), `terminal_growth`. |
+| `residual_income` | For banks, instead of `dcf`: `labels`, `book_equity`, `roe` (one per year), `terminal_roe`, `terminal_growth`, `payout`. |
+| `peers` | One entry each: `name`, `why`, `fiscal_year_end`, `market_cap`, `net_income`, `equity`, `equity_prior`, and where they apply `revenue`, `revenue_prior`, `operating_income`, `ebitda`, `debt`, `cash`. |
+| `book_value_per_share` | Only for the `pb` method. |
+| `blend` | `method` (`dcf`, `residual_income`, `pe`, `ev_ebitda` or `pb`), `weight` and `confidence`. Weights add up to 1. |
+| `scenarios` | `name`, `probability`, `net_income` and `pe`. Probabilities add up to 1. |
+
+A yearly rate can be one number, a list, or `{"from": 0.10, "to": 0.05}` for a straight line.
+
+**Rating rule.** BUY needs 15% upside to the target and a reward-to-risk ratio of 2 : 1.
+SELL applies when the target is 15% or more below the price. Anything else is HOLD.
+
+---
+
 ## 1. DCF Model
 
 ### Revenue Projection (Justify the Growth Rate)
@@ -47,7 +72,8 @@ should be able to challenge any input and understand your reasoning.
 
 ### WACC Justification
 - Risk-free rate: current 10-year Treasury (search for latest, cite source)
-- Beta: state the source and methodology (2-year weekly vs. S&P 500)
+- Beta: state the source and methodology (2-year weekly vs. S&P 500). The script applies
+  the Blume adjustment (0.67 × raw beta + 0.33); say so in the appendix
 - Equity risk premium: cite Damodaran or other source with the specific number
 - If the company has material debt, show the debt cost derivation
 
@@ -259,7 +285,8 @@ lower confidence due to the growth differential between NVIDIA and peers."
 **Reward-to-risk ratio:**
 = (Bull upside × P_bull + Base upside × P_base) / (Bear downside × P_bear)
 
-This ratio should be ≥ 2:1 for a BUY recommendation.
+This ratio should be ≥ 2:1 for a BUY recommendation. A base case below the current price
+counts as a loss, not a gain. The script handles this.
 
 ---
 

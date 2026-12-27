@@ -1,4 +1,4 @@
-# Thesis Structure — Section Writing Guide (10-12 Page Format)
+# Thesis Structure — Section Writing Guide (6-14 Page Format)
 
 Every section must connect to the mispricing thesis. If a paragraph could appear in
 the company's investor deck, delete it and write what YOU see that consensus is missing.
@@ -246,7 +246,7 @@ any input.
 | **WACC** | **X.XX%** | **(E/V × Re) + (D/V × Rd × (1-T))** |
 
 **Rules:**
-- Show the arithmetic: "4.25% + (1.18 × 5.0%) = 10.15%"
+- Show the arithmetic: "4.25% + (1.18 × 5.0%) = 10.15%" (copy it from `valuation.py`)
 - If the company has no debt (or negligible debt), state: "Negligible debt; WACC ≈ Cost
   of Equity" and simplify accordingly
 - If you use an alternative beta source or adjustment (e.g., Blume adjustment, sector

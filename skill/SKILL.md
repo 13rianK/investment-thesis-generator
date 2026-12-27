@@ -9,7 +9,7 @@ description: >
   on Tesla" or "should I look at NVDA?" should activate this skill. Also trigger for requests
   like "equity analysis", "stock thesis", "investment case", "bull/bear case", "investment thesis",
   "investment thesis generator", or "deep dive on [company]". This skill produces a concise,
-  publication-ready Word document (10-12 pages).
+  publication-ready Word document (6-14 pages).
 compatibility: bash, web_search, web_fetch, docx
 ---
 
@@ -37,7 +37,7 @@ Specific standards:
   "We use a 20x terminal multiple" is incomplete — "We use a 20x terminal multiple,
   reflecting a 10% discount to the 5-year median EV/EBITDA of 22x, justified by expected
   margin normalization" is adequate.
-- **Concise.** The target is 10-12 pages (4,000-6,000 words). Every paragraph earns its
+- **Concise.** The target is 6-14 pages, and shorter is better. Every paragraph earns its
   place. If a section can be said in a table, use a table. If a point requires two
   sentences, don't write four.
 - **MECE frameworks.** Categorizations (risks, growth drivers, competitors) should be
@@ -46,7 +46,7 @@ Specific standards:
 - **Honest risk confrontation.** The best theses don't deny risks — they quantify them
   and explain the asymmetry. A thesis that ignores obvious bear cases has zero credibility.
 
-## Document Structure (11-14 pages)
+## Document Structure (6-14 pages)
 
 1. **Executive Summary & Mispricing Thesis** (1 page, max 400 words)
 2. **Market Opportunity & Unit Economics** (1-2 pages)
@@ -134,18 +134,49 @@ Read: <skill-path>/references/technical-analysis.md
 - RSI, MACD, and volume for momentum confirmation
 - Support/resistance for position sizing and risk management
 
-### Step 4: Write the Document
+### Step 4: Run the Valuation Script
+
+Never do valuation arithmetic yourself. Put the inputs in a JSON file and run:
+
+```
+python <skill-path>/scripts/valuation.py inputs.json --out results.json
+```
+
+The script calculates WACC, ROIC/ROE/ROA, the DCF with its sensitivity table, peer
+multiples, the blended price target, the scenarios, reward-to-risk and the rating.
+See "Input file" in `references/fundamental-analysis.md`.
+
+- **Quote the script's numbers.** Do not round a target up, apply a "haircut", or change
+  any result by hand. To disagree with a result, change an input, explain why in the
+  report, and run it again.
+- **For banks and lenders**, use the `residual_income` model instead of `dcf`.
+- **The rating comes from the script.** If it does not fit the thesis you had in mind,
+  the thesis is what needs another look.
+- **Re-run after every input change**, then update every number in the text that depends
+  on it: cover, summary, tables and exit levels.
+
+### Step 5: Write the Document
 
 Read `references/thesis-structure.md` for section-by-section guidance.
 
-Write tight. Target 4,000-6,000 words across 10-12 pages. Use tables for data, prose
+Write tight. Target 6-14 pages, and never pad to reach a length. Use tables for data, prose
 for insight. If something can be said in fewer words, use fewer words.
+
+**Facts:** Look up each of these in a company filing or press release from the last
+quarter. Never write them from memory:
+- the names and start dates of the CEO and CFO
+- product prices and fees
+- revenue, operating income, net income, cash, debt and diluted shares
+- guidance
+
+If you cannot find a source for a figure, leave it out. Label your own forecasts as
+assumptions. Never cite a source you have not opened.
 
 **Sourcing:** Maintain a numbered endnote list as you write. Insert superscript-style
 reference numbers [1], [2], etc. in the text. The Sources section at the back lists
 all references with full attribution.
 
-### Step 5: Document Assembly
+### Step 6: Document Assembly
 
 Create the .docx using the DOCX skill. Include:
 - Cover page: company name, ticker, price, recommendation, price target, date
@@ -157,12 +188,14 @@ Create the .docx using the DOCX skill. Include:
 
 Save to: `[Company]_Investment_Thesis_[YYYY-MM-DD].docx`
 
-### Step 6: Verification
+### Step 7: Verification
 
 Before delivering, verify:
 - [ ] Mispricing thesis is stated in the executive summary and threaded through the document
 - [ ] Capital efficiency table (ROIC, ROE, ROA) appears in Section 7 with components shown
 - [ ] Each capital metric shows vs. WACC indicator (▲ Above / ▼ Below / ≈ Near)
+- [ ] Every calculated number matches the output of `valuation.py`
+- [ ] CEO, CFO, prices and reported figures were checked against a recent source
 - [ ] Every DCF assumption has a stated justification
 - [ ] Comps are genuinely comparable (same business model, not just sector) and include ROIC
 - [ ] TAM and revenue projections are reconciled (no conflicts)
@@ -171,7 +204,7 @@ Before delivering, verify:
 - [ ] Risk mitigants are specific and actionable
 - [ ] All data claims have endnote references
 - [ ] Appendix A: WACC Derivation shows every component with sources and arithmetic
-- [ ] Document is 11-14 pages, 4,500-6,500 words
+- [ ] Document is 6-14 pages, with no padding
 - [ ] DOCX validates cleanly
 
 ---
@@ -254,7 +287,7 @@ Numbered endnote list. All data claims in the document should reference a source
 |---|---|
 | Format | .docx (use DOCX skill) |
 | File name | `[Company]_Investment_Thesis_[YYYY-MM-DD].docx` |
-| Length | 11-14 pages, 4,500-6,500 words |
+| Length | 6-14 pages |
 | Formatting | Cover page, TOC, headers/footers, tables, Arial font |
 | Tone | Buy-side equity research — confident, data-driven, concise |
 | Sourcing | Numbered endnotes referenced throughout |

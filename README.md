@@ -4,14 +4,15 @@ A structured equity analysis skill for Claude that produces publication-ready in
 
 ## What It Does
 
-Given any publicly traded company, this skill produces an 11–14 page investment thesis document with:
+Given any publicly traded company, this skill produces a 6–14 page investment thesis document with:
 
 - A **mispricing thesis** as the central organizing principle — "what does the market believe that is incorrect, and what is the catalyst for re-pricing?"
 - **Confidence-weighted valuation** blending DCF, EV/EBITDA comps, and P/E comps (weighted by reliability, not equal-averaged)
 - **Capital efficiency analysis** (ROIC, ROE, ROA) with component derivations, peer benchmarking, and vs. WACC indicators
 - **Tactical technical analysis** framed for 3–6 month position managers with entry/exit/hedging signal tables
 - **Full WACC derivation appendix** with sourced sub-components
-- Numbered endnote sourcing throughout (15–25 sources per thesis)
+- Numbered endnote sourcing throughout
+- **Calculated valuations.** A Python script does all the arithmetic, so the numbers add up and can be reproduced
 
 The skill will recommend HOLD when no mispricing exists — it does not manufacture buy cases.
 
@@ -32,27 +33,27 @@ The skill will recommend HOLD when no mispricing exists — it does not manufact
 | 11 | Sources | 1 | Numbered endnotes referenced throughout |
 | A | Appendix: WACC Derivation | 1 | Full component breakdown with sources and arithmetic |
 
-## Project Structure
+## How the Pieces Fit Together
+
+```
+inputs (JSON)  ──►  valuation.py  ──►  results  ──►  Word report
+ figures and         all the math       target,        words quote
+ assumptions                            rating         the results
+```
 
 ```
 investment-thesis-generator/
-├── README.md
-├── skill/                          # Claude skill files
+├── skill/                          # What you install in Claude
 │   ├── SKILL.md                    # Main workflow and instructions
-│   └── references/
-│       ├── fundamental-analysis.md # DCF, comps, ROIC/ROE/ROA, scenario methodology
-│       ├── technical-analysis.md   # Tactical trading signals framework
-│       └── thesis-structure.md     # Section-by-section writing guide
-├── builders/                       # Node.js document generators (docx-js)
-│   ├── build_nvda_thesis.js        # NVIDIA — BUY thesis (GPU monopolist)
-│   ├── build_msft_thesis.js        # Microsoft — BUY thesis (diversified megacap)
-│   ├── build_cost_thesis.js        # Costco — HOLD thesis (great business, fair price)
-│   └── build_sofi_thesis.js        # SoFi — BUY thesis (high-growth fintech)
-└── examples/                       # Generated .docx output files
-    ├── NVIDIA_Investment_Thesis_2026-03-09.docx
-    ├── Microsoft_Investment_Thesis_2026-03-11.docx
-    ├── Costco_Investment_Thesis_2026-03-11.docx
-    └── SoFi_Investment_Thesis_2026-03-11.docx
+│   ├── scripts/valuation.py        # WACC, returns, DCF, bank model, peers, target, rating
+│   └── references/                 # Valuation, trading and writing guides
+├── builders/
+│   ├── build_report.js             # Builds the four example reports
+│   └── content/                    # The words for each example
+├── examples/
+│   ├── inputs/                     # Figures and assumptions for each example
+│   └── *.docx                      # The finished reports
+└── tests/                          # Checks for valuation.py
 ```
 
 ## Key Design Decisions
@@ -72,16 +73,26 @@ investment-thesis-generator/
 
 **Tactical technical analysis.** Framed for a 3–6 month position manager, not a long-term holder. Provides specific entry zones, stop-losses, take-profit levels, and hedging triggers — not vague trend commentary.
 
-## Test Suite Results
+## Example Reports
 
-| Company | Ticker | Recommendation | Words | Sections | Capital Efficiency | WACC Appendix |
-|---------|--------|---------------|-------|----------|-------------------|---------------|
-| NVIDIA | NVDA | BUY — $190 PT | 4,386 | 12/12 | ROIC 65.3% (55pp spread) | 10.2% |
-| Microsoft | MSFT | BUY — $480 PT | 5,953 | 12/12 | ROIC 32.8% (23pp spread) | 9.5% |
-| Costco | COST | HOLD — $960 PT | 4,942 | 12/12 | ROIC 22.1% (12pp spread) | 8.8% |
-| SoFi | SOFI | BUY — $18 PT | 5,877 | 12/12 | ROE 8.2% (primary — bank) | 11.5% |
+All four are priced at the close on March 6, 2026. Reported figures come from company
+filings, press releases and Yahoo Finance.
 
-The test suite covers four distinct company profiles: pureplay semiconductor (NVDA), diversified megacap (MSFT), defensive consumer staple (COST), and high-growth fintech (SOFI). Costco demonstrates the skill correctly recommends HOLD when no mispricing is identified.
+| Company | Rating | Price | Target | Reward-to-risk | Main model |
+|---|---|---|---|---|---|
+| NVIDIA | HOLD | $177.82 | $163.58 | 1.4 : 1 | DCF |
+| Microsoft | HOLD | $408.96 | $414.73 | 3.0 : 1 | DCF |
+| Costco | SELL | $998.10 | $564.19 | 0.4 : 1 | DCF |
+| SoFi | SELL | $18.90 | $13.84 | 0.6 : 1 | Bank (residual income) |
+
+**These examples were corrected in December 2026.** The first versions had wrong company
+facts and valuation math that did not follow from its own inputs, and this table listed
+targets that did not match the reports. The figures were replaced from sources, the math
+moved into a script, and all four ratings were worked out again. They still use only
+information available in March 2026.
+
+Growth rates, margins, method weights and scenarios are assumptions. Small changes can
+change a rating, so read these as examples of the method, not as advice on the shares.
 
 ## Usage
 
@@ -93,16 +104,21 @@ Place the `skill/` directory in your Claude skills folder. The skill triggers on
 - "Deep dive on Tesla"
 - "Bull/bear case for AMZN"
 
-### Running Builder Scripts Directly
+### Running the Valuation Yourself
 
-The builder scripts use [docx-js](https://www.npmjs.com/package/docx) to generate Word documents:
+`valuation.py` needs only Python 3:
 
 ```bash
-npm install -g docx
-node builders/build_nvda_thesis.js
+python skill/scripts/valuation.py examples/inputs/nvda.json
+python -m unittest discover tests
 ```
 
-Each builder script contains company-specific research data and produces a formatted .docx file.
+To rebuild the example reports, you also need Node.js:
+
+```bash
+npm install docx
+node builders/build_report.js all
+```
 
 ## Methodology References
 
@@ -114,10 +130,12 @@ The `skill/references/` directory contains three methodology guides:
 
 ## Limitations
 
-- Financial data is sourced via web search at generation time — accuracy depends on available sources
+- Financial data is sourced via web search at generation time — check key figures against company filings
+- The script guarantees the arithmetic, not the assumptions behind it
 - Technical analysis levels reflect conditions at the time of generation and decay quickly
 - The skill generates analysis and recommendations but is not financial advice
-- Price targets are self-derived from first principles (DCF + comps), not scraped from analyst consensus
+- Price targets are self-derived (DCF or bank model, plus comps), not scraped from analyst consensus
+- Peer multiples in the examples use past earnings, not analyst forecasts
 
 ## License
 
